@@ -10,6 +10,7 @@
 ![Framer Motion](https://img.shields.io/badge/FRAMER-MOTION-14151A?style=for-the-badge&logo=framer&logoColor=white)
 
 **Profiles:** [GitHub](https://github.com/Kezia1403) · [LinkedIn](https://www.linkedin.com/in/kezia-sara-kuriakose-919689347/)
+**Live site:** https://kezia-portfolio-neon.vercel.app
 
 <!-- After deploying, remove the arrows around the next line and paste your Vercel address:
 **Live site:** https://your-address.vercel.app
