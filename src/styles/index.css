@@ -168,3 +168,6 @@ main{overflow-x:clip}.activity{min-width:0;max-width:100%}
 .heat i.blank{background:none}.activity i.l1{background:var(--g1)}.activity i.l2{background:var(--g2)}.activity i.l3{background:var(--g3)}.activity i.l4{background:var(--g4)}
 .legend{display:flex;justify-content:flex-end;align-items:center;gap:4px;padding:0 24px 18px;font:400 .72rem var(--mono);color:var(--muted)}.legend i{width:13px;height:13px}
 img.character{height:auto;object-fit:contain}
+.admin{max-width:760px;display:flex;flex-direction:column;gap:16px}.admin>.btn{align-self:flex-start}
+select{font:400 1rem var(--sans);padding:12px;border:1px solid var(--muted);background:var(--bg);color:var(--ink)}
+.admin-list{list-style:none;padding:0;margin:0}.admin-list li{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding:12px 0}

@@ -1,6 +1,7 @@
 import Reveal from '../components/Reveal.jsx';
-import { experience } from '../data/experience.js';
+import { useContent } from '../content.js';
 export default function Experience() {
+  const { experience } = useContent();
   return (
     <section id="experience" className="section tint-sage">
       <div className="wrap">

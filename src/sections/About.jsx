@@ -1,15 +1,17 @@
 import { useEffect, useState } from 'react';
 import Reveal from '../components/Reveal.jsx';
+import { useContent } from '../content.js';
 function Count({ to }) {
   const [n, setN] = useState(() => (matchMedia('(prefers-reduced-motion: reduce)').matches ? to : 0));
   useEffect(() => {
-    if (n >= to) return undefined;
-    const t = setTimeout(() => setN(n + 1), 110);
+    if (n === to) return undefined;
+    const t = setTimeout(() => setN(n + (n < to ? 1 : -1)), 110);
     return () => clearTimeout(t);
   }, [n, to]);
   return <b>{n}</b>;
 }
 export default function About() {
+  const { projects, moreProjects } = useContent();
   return (
     <section id="about" className="section tint-blush">
       <div className="wrap split">
@@ -20,7 +22,7 @@ export default function About() {
           <p>I have hands-on experience across the data workflow: collecting, cleaning and validating data, exploratory analysis, feature engineering, and building and comparing machine learning and NLP models.</p>
           <p><strong>Interests:</strong> AI, Machine Learning, Data Analytics, Data Science, NLP, Software Development, Generative AI and Cloud Computing.</p>
           <p><strong>Strengths:</strong> analytical thinking, problem-solving, attention to detail, technical documentation, team collaboration and independent learning.</p>
-          <ul className="stats about-stats"><li><Count to={11} />ML, AI and full-stack projects</li><li><Count to={6} />Google Cloud Skill Badges</li><li><b>Finalist</b>IIITM Gwalior hackathon</li></ul>
+          <ul className="stats about-stats"><li><Count to={projects.length + moreProjects.length} />ML, AI and full-stack projects</li><li><Count to={6} />Google Cloud Skill Badges</li><li><b>Finalist</b>IIITM Gwalior hackathon</li></ul>
         </Reveal>
       </div>
     </section>

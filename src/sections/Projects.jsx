@@ -4,7 +4,7 @@ import GitHubActivity from '../components/GitHubActivity.jsx';
 import Reveal from '../components/Reveal.jsx';
 import ProjectArt from '../components/ProjectArt.jsx';
 import { ArrowUpRight, Github, X } from '../components/Icons.jsx';
-import { projects, moreProjects } from '../data/projects.js';
+import { useContent } from '../content.js';
 import { profile } from '../data/profile.js';
 
 const Cover = ({ p }) => (
@@ -66,6 +66,7 @@ function Modal({ p, onClose }) {
 
 export default function Projects() {
   const [open, setOpen] = useState(null);
+  const { projects, moreProjects } = useContent();
   const close = useRef(() => setOpen(null)).current;
   return (
     <section id="projects" className="section tint-lavender">

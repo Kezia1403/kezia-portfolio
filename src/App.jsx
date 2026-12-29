@@ -11,6 +11,7 @@ import About from './sections/About.jsx';
 import Education from './sections/Education.jsx';
 import Experience from './sections/Experience.jsx';
 import Contact from './sections/Contact.jsx';
+import Admin from './sections/Admin.jsx';
 import { pages } from './data/pages.js';
 import { profile } from './data/profile.js';
 
@@ -21,6 +22,7 @@ const views = {
   about: <About />,
   journey: <><Education /><Experience /></>,
   contact: <Contact />,
+  admin: <Admin />, // not in the menu; open it with /#admin
 };
 // A different page transition for each page.
 const enter = {
@@ -50,9 +52,9 @@ export default function App() {
       <CursorRing />
       <Nav page={page} />
       <motion.main id="main" tabIndex={-1} key={page} initial={enter[page]} animate={{ opacity: 1, x: 0, y: 0, scale: 1 }} transition={{ duration: 0.45 }}>
-        {page !== 'home' && <PageHead page={page} />}
+        {page !== 'home' && page !== 'admin' && <PageHead page={page} />}
         {views[page]}
-        {page !== 'home' && next && <p className="wrap next"><a className="btn btn-outline" href={`#${next[0]}`}>Next: {next[1]} →</a></p>}
+        {page !== 'home' && page !== 'admin' && next && <p className="wrap next"><a className="btn btn-outline" href={`#${next[0]}`}>Next: {next[1]} →</a></p>}
       </motion.main>
       <footer className="wrap footer">© {new Date().getFullYear()} {profile.name}</footer>
       <BackToTop />
