@@ -20,7 +20,7 @@ export default function Nav({ page }) {
   return (
     <header className="nav">
       <nav className="wrap nav-in" aria-label="Main">
-        <a href="#home" className="logo">KEZIA <span>/</span> SARA</a>
+        <a href="#home" className="logo" aria-label="Kezia Sara Kuriakose, home">KSK</a>
         <button className="theme" onClick={flip} aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}>
           {theme === 'dark' ? <Sun size={18} /> : <Moon size={18} />}
         </button>

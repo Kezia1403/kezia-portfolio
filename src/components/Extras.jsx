@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { ArrowUp } from './Icons.jsx';
 
 export function Entrance() {
-  return <div className="entrance" aria-hidden="true"><span>loading portfolio_</span></div>;
+  return <div className="entrance" aria-hidden="true"><span>initialising model…</span></div>;
 }
 export function BackToTop() {
   const [show, setShow] = useState(false);

@@ -61,7 +61,7 @@ export default function Character() {
     <g transform={`translate(${x} ${y})`}>
       <g data-layer={layer}>
         <g className="float" style={{ animationDelay: delay }}>
-          <rect x="3" y="6" width={w} height="78" rx="16" fill="#2F35B5" opacity=".10" />
+          <rect x="3" y="6" width={w} height="78" rx="16" fill="#0F766E" opacity=".10" />
           <rect width={w} height="78" rx="16" fill={fill} stroke="#292625" strokeWidth="1.500" />
           {children}
         </g>
@@ -74,13 +74,13 @@ export default function Character() {
   return (
     <svg ref={root} className="character" viewBox="0 0 600 660" role="img" aria-label="Illustration of a young woman with a laptop, surrounded by small data charts. Her head follows your cursor.">
       <defs>
-        {[['skin', '#f7d2b3', '#d99f7c'], ['hair', '#553a31', '#1d1311'], ['knit', '#3E4A72', '#1E2644'], ['iris', '#8a563b', '#2a1710']].map(([id, a, b]) => (
+        {[['skin', '#f7d2b3', '#d99f7c'], ['hair', '#553a31', '#1d1311'], ['knit', '#2B635D', '#143A37'], ['iris', '#8a563b', '#2a1710']].map(([id, a, b]) => (
           <radialGradient key={id} id={id} cx="42%" cy="28%" r="80%"><stop offset="0" stopColor={a} /><stop offset="1" stopColor={b} /></radialGradient>
         ))}
       </defs>
-      <path d="M58 250C40 110 190 24 330 44C480 40 586 160 556 320C598 470 470 640 300 616C140 650 26 520 60 400C42 350 66 300 58 250Z" fill="#B4B9DC" />
-      <circle cx="300" cy="286" r="206" fill="#D5D8EE" />
-      <circle className="spin" cx="300" cy="286" r="238" fill="none" stroke="#2F35B5" strokeWidth="1.500" strokeDasharray="2 12" strokeLinecap="round" />
+      <path d="M58 250C40 110 190 24 330 44C480 40 586 160 556 320C598 470 470 640 300 616C140 650 26 520 60 400C42 350 66 300 58 250Z" fill="#A7D8CF" />
+      <circle cx="300" cy="286" r="206" fill="#DCF1EC" />
+      <circle className="spin" cx="300" cy="286" r="238" fill="none" stroke="#0F766E" strokeWidth="1.500" strokeDasharray="2 12" strokeLinecap="round" />
 
       <g data-layer="back">
         <path d="M300 92C190 92 156 180 160 270C163 350 118 420 130 510C160 560 215 560 250 515L350 515C388 562 448 552 472 506C484 420 437 350 440 268C444 178 410 92 300 92Z" fill="url(#hair)" />
@@ -89,13 +89,13 @@ export default function Character() {
 
       <g className="breathe">
         <path d="M128 660C132 520 182 452 262 434L338 434C420 452 470 520 474 660Z" fill="url(#knit)" />
-        <path d="M172 660C176 570 190 520 214 494M430 660C426 570 412 520 388 494" fill="none" stroke="#141A33" strokeWidth="4" strokeLinecap="round" opacity=".55" />
+        <path d="M172 660C176 570 190 520 214 494M430 660C426 570 412 520 388 494" fill="none" stroke="#0C2624" strokeWidth="4" strokeLinecap="round" opacity=".55" />
         <path d="M266 360V436C270 468 330 468 334 436V360Z" fill="url(#skin)" />
         <path d="M266 390C285 416 318 418 334 392V374H266Z" fill="#b9775a" opacity=".32" />
-        <path d="M256 431C270 482 330 482 344 431" fill="none" stroke="#141A33" strokeWidth="14" strokeLinecap="round" />
-        <path d="M262 446l8-6M272 458l7-8M286 466l4-10M300 469v-11M314 466l-4-10M328 458l-7-8M338 446l-8-6" stroke="#3E4A72" strokeWidth="2" strokeLinecap="round" />
-        <path d="M278 455Q300 490 322 455" fill="none" stroke="#C5C9F4" strokeWidth="2" />
-        <circle cx="300" cy="475" r="5.500" fill="#C5C9F4" />
+        <path d="M256 431C270 482 330 482 344 431" fill="none" stroke="#0C2624" strokeWidth="14" strokeLinecap="round" />
+        <path d="M262 446l8-6M272 458l7-8M286 466l4-10M300 469v-11M314 466l-4-10M328 458l-7-8M338 446l-8-6" stroke="#2B635D" strokeWidth="2" strokeLinecap="round" />
+        <path d="M278 455Q300 490 322 455" fill="none" stroke="#BFE8E0" strokeWidth="2" />
+        <circle cx="300" cy="475" r="5.500" fill="#BFE8E0" />
       </g>
 
       <g data-layer="head">
@@ -128,21 +128,21 @@ export default function Character() {
 
       <rect x="150" y="470" width="300" height="172" rx="16" fill="#292625" />
       <rect x="161" y="481" width="278" height="150" rx="8" fill="#F4F4F1" />
-      <circle cx="175" cy="494" r="3.500" fill="#6C72E8" /><circle cx="186" cy="494" r="3.500" fill="#C5C9F4" /><circle cx="197" cy="494" r="3.500" fill="#94A6B5" />
-      <text x="177" y="520" fontSize="17" fontWeight="700" fill="#2F35B5">&gt; kezia.analyse()</text>
-      {[['#94A6B5', 22], ['#B4B9DC', 36], ['#C6CAD3', 30], ['#6C72E8', 52], ['#2F35B5', 68]].map(([c, h], i) => (
+      <circle cx="175" cy="494" r="3.500" fill="#14A89A" /><circle cx="186" cy="494" r="3.500" fill="#BFE8E0" /><circle cx="197" cy="494" r="3.500" fill="#86AFA8" />
+      <text x="177" y="520" fontSize="17" fontWeight="700" fill="#0F766E">&gt; kezia.analyse()</text>
+      {[['#86AFA8', 22], ['#A7D8CF', 36], ['#C5D6D2', 30], ['#14A89A', 52], ['#0F766E', 68]].map(([c, h], i) => (
         <rect key={c} className="bar" style={{ animationDelay: `${i * 0.18}s` }} x={188 + i * 47} y={616 - h} width="30" height={h} rx="5" fill={c} />
       ))}
       <path className="trend" pathLength="1" d="M203 578L250 560L297 566L344 540L391 522" fill="none" stroke="#292625" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
       <path d="M116 642H484L470 658Q467 660 462 660H138Q133 660 130 658Z" fill="#57504b" />
       <path d="M150 560q-22 4-20 20t20 14M150 584q-20 6-14 22t16 10M450 560q22 4 20 20t-20 14M450 584q20 6 14 22t-16 10" fill="#e9b693" stroke="#c4896b" strokeWidth="2" />
 
-      {card(24, 118, 'near', '0s', <><circle cx="38" cy="39" r="22" fill="none" stroke="#B4B9DC" strokeWidth="11" /><path d="M38 17a22 22 0 0 1 19 33" fill="none" stroke="#2F35B5" strokeWidth="11" /><path d="M72 30h24M72 44h16" stroke="#292625" strokeWidth="4" strokeLinecap="round" /></>)}
-      {card(462, 78, 'far', '-1.4s', [[18, 58], [30, 50], [42, 55], [53, 39], [66, 43], [78, 28], [91, 20]].map(([a, b], i) => <circle key={a} cx={a} cy={b} r="4.500" fill={i % 2 ? '#6C72E8' : '#2F35B5'} />), 108, '#F2F3F7')}
+      {card(24, 118, 'near', '0s', <><circle cx="38" cy="39" r="22" fill="none" stroke="#A7D8CF" strokeWidth="11" /><path d="M38 17a22 22 0 0 1 19 33" fill="none" stroke="#0F766E" strokeWidth="11" /><path d="M72 30h24M72 44h16" stroke="#292625" strokeWidth="4" strokeLinecap="round" /></>)}
+      {card(462, 78, 'far', '-1.4s', [[18, 58], [30, 50], [42, 55], [53, 39], [66, 43], [78, 28], [91, 20]].map(([a, b], i) => <circle key={a} cx={a} cy={b} r="4.500" fill={i % 2 ? '#14A89A' : '#0F766E'} />), 108, '#F2F3F7')}
       {card(478, 340, 'near', '-2.6s', <text x="54" y="50" textAnchor="middle" fontFamily="monospace" fontSize="28" fill="#292625">&lt;/&gt;</text>, 108, '#E6E9EF')}
-      {card(14, 372, 'far', '-3.1s', <><path d="M12 62C30 60 34 30 50 30S66 56 78 44 90 20 98 16" fill="none" stroke="#2F35B5" strokeWidth="3.500" strokeLinecap="round" /><path d="M12 66H98" stroke="#292625" strokeWidth="1.500" /></>, 110, '#ECEDF1')}
-      <g transform="translate(84 40)"><g data-layer="far"><g className="float"><rect width="84" height="34" rx="17" fill="#2F35B5" /><text x="42" y="22" textAnchor="middle" fontSize="15" fontWeight="600" fill="#F4F4F1">Python</text></g></g></g>
-      <g transform="translate(486 232)"><g data-layer="far"><g className="float" style={{ animationDelay: '-2s' }}><rect width="66" height="34" rx="17" fill="#C5C9F4" stroke="#292625" /><text x="33" y="22" textAnchor="middle" fontSize="15" fontWeight="600" fill="#292625">SQL</text></g></g></g>
+      {card(14, 372, 'far', '-3.1s', <><path d="M12 62C30 60 34 30 50 30S66 56 78 44 90 20 98 16" fill="none" stroke="#0F766E" strokeWidth="3.500" strokeLinecap="round" /><path d="M12 66H98" stroke="#292625" strokeWidth="1.500" /></>, 110, '#ECEDF1')}
+      <g transform="translate(84 40)"><g data-layer="far"><g className="float"><rect width="84" height="34" rx="17" fill="#0F766E" /><text x="42" y="22" textAnchor="middle" fontSize="15" fontWeight="600" fill="#F4F4F1">Python</text></g></g></g>
+      <g transform="translate(486 232)"><g data-layer="far"><g className="float" style={{ animationDelay: '-2s' }}><rect width="66" height="34" rx="17" fill="#BFE8E0" stroke="#292625" /><text x="33" y="22" textAnchor="middle" fontSize="15" fontWeight="600" fill="#292625">SQL</text></g></g></g>
     </svg>
   );
 }

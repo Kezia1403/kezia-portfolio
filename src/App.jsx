@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { MotionConfig, motion } from 'framer-motion';
 import PageHead from './components/PageHead.jsx';
-import ComputerField from './components/ComputerField.jsx';
+import MLField from './components/MLField.jsx';
 import Nav from './components/Nav.jsx';
 import { BackToTop, CursorRing, Entrance } from './components/Extras.jsx';
 import Hero from './sections/Hero.jsx';
@@ -47,7 +47,7 @@ export default function App() {
   return (
     <MotionConfig reducedMotion="user">
       <button className="skip" onClick={() => document.getElementById('main').focus()}>Skip to content</button>
-      <ComputerField />
+      <MLField />
       <Entrance />
       <CursorRing />
       <Nav page={page} />
