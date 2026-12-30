@@ -173,3 +173,11 @@ h1,h2,h3,h4,.logo{font-weight:600}
 .hero h1{letter-spacing:-.015em}.hero h1 span{font-style:italic}
 .name{font:italic 600 1.35rem var(--head)}
 .footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}.footer a{text-decoration:none}.footer a:hover{color:var(--accent)}
+
+/* keep writing clear over the animation */
+.field{opacity:.65}
+.hero-text,.pagehead,.section>.wrap>h2,.section>.wrap>.lede{position:relative;isolation:isolate;text-shadow:0 0 6px var(--bg),0 0 12px var(--bg),0 0 18px var(--bg)}
+.hero-text::before{content:'';position:absolute;inset:-50px -70px;z-index:-1;pointer-events:none;background:radial-gradient(closest-side,var(--bg) 55%,transparent)}
+.hero .intro,.lede{color:var(--ink);font-weight:600}
+.hero-text .btn,.hero-text .badge{text-shadow:none;background-color:var(--bg)}
+.hero-text .btn-fill{background-color:var(--ink)}.hero-text .btn-fill:hover{background-color:var(--accent)}
