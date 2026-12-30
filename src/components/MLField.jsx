@@ -40,10 +40,11 @@ export default function MLField() {
     const label = (text, x, y, a = 0.35) => { g.globalAlpha = a; g.fillStyle = ink; g.font = '600 12px Manrope, sans-serif'; g.fillText(text, x, y); };
 
     const network = (t) => {
-      const sizes = [4, 6, 6, 3];
-      const nw = Math.min(w * 0.44, 560), nh = Math.min(h * 0.6, 460), left = w - nw - w * 0.04, top = (h - nh) / 2;
-      const layers = sizes.map((n, l) => Array.from({ length: n }, (_, i) => [left + (nw * l) / 3, top + (nh * (i + 0.5)) / n]));
-      const wave = (t * 0.8) % 4; // position of the forward pass
+      const sizes = w > 700 ? [5, 7, 8, 8, 7, 4] : [5, 7, 7, 4];
+      const last = sizes.length - 1;
+      const nw = w * 0.92, nh = h * 0.84, left = w * 0.04, top = h * 0.09;
+      const layers = sizes.map((n, l) => Array.from({ length: n }, (_, i) => [left + (nw * l) / last, top + (nh * (i + 0.5)) / n]));
+      const wave = (t * 0.9) % sizes.length; // position of the forward pass
       layers.slice(0, -1).forEach((layer, l) => layer.forEach(([x, y], i) => layers[l + 1].forEach(([x2, y2], j) => {
         line(x, y, x2, y2, ink, 0.09);
         const f = wave - l;
@@ -58,7 +59,7 @@ export default function MLField() {
         dot(x, y, 9, accent, 0.18 + glow * 0.7);
         g.globalAlpha = 0.45; g.strokeStyle = accent; g.lineWidth = 1.5; g.beginPath(); g.arc(x, y, 9, 0, 7); g.stroke();
       }));
-      ['input', 'hidden', 'hidden', 'output'].forEach((s, l) => label(s, left + (nw * l) / 3 - 18, top + nh + 22));
+      sizes.forEach((_, l) => label(l === 0 ? 'input' : l === last ? 'output' : 'hidden', left + (nw * l) / last - 18, top + nh + 20));
     };
     const clusters = () => {
       const cw = Math.min(w * 0.3, 340), ch = Math.min(h * 0.3, 240), left = w * 0.03, top = h - ch - 30;
@@ -81,9 +82,26 @@ export default function MLField() {
       g.stroke();
       label(`training loss · epoch ${Math.round(end * 50)}`, left, top - 8);
     };
+    const specks = Array.from({ length: 90 }, () => ({ x: rnd(), y: rnd(), vx: (rnd() - 0.5) * 0.02, vy: (rnd() - 0.5) * 0.02 }));
+    const cloud = (t) => {
+      const wrap = (v) => ((v % 1) + 1) % 1;
+      const at = specks.slice(0, w > 700 ? 90 : 35).map((s) => [wrap(s.x + s.vx * t) * w, wrap(s.y + s.vy * t) * h]);
+      at.forEach(([x, y], i) => {
+        dot(x, y, 2, i % 7 ? accent : warm, 0.45);
+        at.slice(i + 1).forEach(([x2, y2]) => { const d = Math.hypot(x - x2, y - y2); if (d < 130) line(x, y, x2, y2, accent, 0.16 * (1 - d / 130)); });
+      });
+    };
+    const matrix = (t) => {
+      const s = 30, left = w - 3 * s - w * 0.04, top = 110;
+      for (let r = 0; r < 3; r += 1) for (let c = 0; c < 3; c += 1) {
+        g.globalAlpha = (r === c ? 0.35 : 0.08) + 0.12 * (1 + Math.sin(t * 1.5 + r * 2 + c)) / 2; g.fillStyle = accent;
+        g.fillRect(left + c * s, top + r * s, s - 4, s - 4);
+      }
+      label('confusion matrix', left, top - 8);
+    };
     const terms = ['softmax', 'ReLU', '∇L(θ)', 'attention', 'embedding', 'F1-score', 'y = σ(Wx + b)'];
     const floating = (t) => terms.forEach((s, i) => {
-      const x = w * (0.08 + ((i * 0.137) % 0.84));
+      const x = w * (0.05 + ((i * 0.29) % 0.9));
       const y = h - ((t * (9 + (i % 3) * 4) + i * 140) % (h + 60));
       label(s, x, y, 0.2);
     });
@@ -91,9 +109,9 @@ export default function MLField() {
     const draw = (ms) => {
       const t = still ? 6 : ms / 1000;
       g.clearRect(0, 0, w, h);
-      cluster(t); floating(t); network(t);
-      // Not on the home page, where they would sit behind the introduction.
-      if (w > 960 && !['', '#home'].includes(location.hash)) { clusters(); loss(t); }
+      cluster(t); cloud(t); floating(t); network(t);
+      // The clusters and loss curve would sit behind the introduction on the home page.
+      if (w > 960) { matrix(t); if (!['', '#home'].includes(location.hash)) { clusters(); loss(t); } }
       if (!still) raf = requestAnimationFrame(draw);
     };
     const redraw = () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(draw); };

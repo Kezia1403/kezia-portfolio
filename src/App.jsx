@@ -56,7 +56,7 @@ export default function App() {
         {views[page]}
         {page !== 'home' && page !== 'admin' && next && <p className="wrap next"><a className="btn btn-outline" href={`#${next[0]}`}>Next: {next[1]} →</a></p>}
       </motion.main>
-      <footer className="wrap footer">© {new Date().getFullYear()} {profile.name}</footer>
+      <footer className="wrap footer"><span>© {new Date().getFullYear()} {profile.name}</span><a href="#admin">Admin</a></footer>
       <BackToTop />
     </MotionConfig>
   );
